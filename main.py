@@ -31,10 +31,9 @@ class LumenApp(App):
         # Conectar widgets
         self.io.set_output(self.root.ids.console_output)
         self.io.set_input(self.root.ids.console_input)
-
         # Crear Console Manager
         self.console = ConsoleManager(io=self.io)
-
+        self.console = ConsoleManager()
         # Mostrar bienvenida
         self.console.mostrar_bienvenida()
 
