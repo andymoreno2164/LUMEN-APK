@@ -9,6 +9,9 @@ package.name = lumenos
 # Dominio del paquete
 package.domain = org.lumen
 
+source.dir = .
+
+
 # Archivo de inicio
 source.main = main.py
 
@@ -32,7 +35,6 @@ android.minapi = 24
 
 # Tu teléfono usa ARM64
 android.archs = arm64-v8a
-
 
 # Primer permiso
 android.permissions = INTERNET
