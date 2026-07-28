@@ -1,0 +1,49 @@
+#:kivy 2.3.0
+
+BoxLayout:
+    orientation: "vertical"
+    padding: 10
+    spacing: 10
+
+    Label:
+        text: "💫 LUMEN OS\\nMASTER CONSOLE"
+        size_hint_y: None
+        height: "60dp"
+        font_size: "20sp"
+        bold: True
+
+    ScrollView:
+
+        TextInput:
+            id: console_output
+            text: ""
+            readonly: True
+            multiline: True
+            font_name: "RobotoMono"
+            font_size: "14sp"
+            cursor_blink: False
+            size_hint_y: None
+            height: max(self.minimum_height, self.parent.height)
+            text_size: self.width - 20, None
+
+    BoxLayout:
+        size_hint_y: None
+        height: "50dp"
+        spacing: 5
+
+        Label:
+            text: "LUMEN >"
+            size_hint_x: None
+            width: "80dp"
+
+        TextInput:
+            id: console_input
+            multiline: False
+            write_tab: False
+            on_text_validate: app.ejecutar()
+
+        Button:
+            text: "Enviar"
+            size_hint_x: None
+            width: "90dp"
+            on_release: app.ejecutar()

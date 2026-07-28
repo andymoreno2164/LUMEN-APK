@@ -1,97 +1,71 @@
 """
-================================================
-💫 LUMEN OS MOBILE CORE
-Versión 0.2 Alpha
-================================================
+============================================================
+💫 LUMEN OS
+MAIN
+Aplicación principal Android
+Versión 3.0 Alpha
+============================================================
 """
 
 from kivy.app import App
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.label import Label
+from kivy.lang import Builder
 
-from core.android_bridge import AndroidBridge
-from core.device_info import DeviceInfo
-from core.battery_manager import BatteryManager
-from core.sensor_manager import SensorManager
-
-
-class LumenCore:
-
-    def __init__(self):
-
-        self.bridge = AndroidBridge()
-        self.device = DeviceInfo()
-        self.battery = BatteryManager()
-        self.sensors = SensorManager()
-
-
-    def iniciar(self):
-
-        resultado = {}
-
-        resultado["bridge"] = self.bridge.connect()
-
-        resultado["device"] = self.device.scan()
-
-        resultado["battery"] = self.battery.read()
-
-        resultado["sensors"] = self.sensors.scan()
-
-        return resultado
-
+from lumen_io.kivy_io import KivyIO
+from consolaprincipal.console_manager import ConsoleManager
 
 
 class LumenApp(App):
 
+    # =====================================
+    # INICIAR INTERFAZ
+    # =====================================
+
     def build(self):
 
-        core = LumenCore()
+        # Cargar interfaz
+        self.root = Builder.load_file("ui/main.kv")
 
-        datos = core.iniciar()
+        # Crear sistema de Entrada / Salida
+        self.io = KivyIO()
 
+        # Conectar widgets
+        self.io.set_output(self.root.ids.console_output)
+        self.io.set_input(self.root.ids.console_input)
 
-        layout = BoxLayout(
-            orientation="vertical",
-            padding=20
-        )
+        # Crear Console Manager
+        self.console = ConsoleManager(io=self.io)
 
+        # Mostrar bienvenida
+        self.console.mostrar_bienvenida()
 
-        mensaje = f"""
-💫 LUMEN OS MOBILE CORE
+        return self.root
 
-ANDROID BRIDGE:
-{datos['bridge']}
+    # =====================================
+    # EJECUTAR COMANDO
+    # =====================================
 
+    def ejecutar(self):
 
-📱 DISPOSITIVO:
+        # Leer comando desde el TextInput
+        comando = self.io.read()
 
-{datos['device']}
+        if not comando:
+            return
 
+        # Mostrar el comando escrito
+        self.io.write(f"\nLUMEN > {comando}")
 
-🔋 BATERÍA:
+        # Guardar en historial
+        self.console.registrar_historial(comando)
 
-{datos['battery']}
+        try:
 
+            # Ejecutar comando
+            self.console.ejecutar_comando(comando)
 
-📡 SENSORES:
+        except Exception as e:
 
-{len(datos['sensors'])} detectados
-
-
-🟢 LUMEN INICIADO
-"""
-
-
-        layout.add_widget(
-            Label(
-                text=mensaje,
-                font_size=16
-            )
-        )
-
-
-        return layout
-
+            self.io.error(str(e))
 
 
 if __name__ == "__main__":
