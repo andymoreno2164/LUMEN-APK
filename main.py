@@ -1,12 +1,4 @@
-"""
-============================================================
-💫 LUMEN OS
-MAIN
-Aplicación principal Android
-Versión 3.0 Alpha
-============================================================
-"""
-
+import traceback
 from kivy.app import App
 from kivy.lang import Builder
 
@@ -16,55 +8,37 @@ from consolaprincipal.console_manager import ConsoleManager
 
 class LumenApp(App):
 
-    # =====================================
-    # INICIAR INTERFAZ
-    # =====================================
-
     def build(self):
+        try:
+            self.root = Builder.load_file("ui/main.kv")
 
-        # Cargar interfaz
-        self.root = Builder.load_file("ui/main.kv")
+            self.io = KivyIO()
+            self.io.set_output(self.root.ids.console_output)
+            self.io.set_input(self.root.ids.console_input)
 
-        # Crear sistema de Entrada / Salida
-        self.io = KivyIO()
+            self.console = ConsoleManager()
+            self.console.mostrar_bienvenida()
 
-        # Conectar widgets
-        self.io.set_output(self.root.ids.console_output)
-        self.io.set_input(self.root.ids.console_input)
-        # Crear Console Manager
-        self.console = ConsoleManager(io=self.io)
-        self.console = ConsoleManager()
-        # Mostrar bienvenida
-        self.console.mostrar_bienvenida()
+            return self.root
 
-        return self.root
-
-    # =====================================
-    # EJECUTAR COMANDO
-    # =====================================
+        except Exception:
+            with open("/sdcard/lumen_error.txt", "w") as f:
+                f.write(traceback.format_exc())
+            raise
 
     def ejecutar(self):
-
-        # Leer comando desde el TextInput
-        comando = self.io.read()
-
-        if not comando:
-            return
-
-        # Mostrar el comando escrito
-        self.io.write(f"\nLUMEN > {comando}")
-
-        # Guardar en historial
-        self.console.registrar_historial(comando)
-
         try:
+            comando = self.io.read()
 
-            # Ejecutar comando
+            if not comando:
+                return
+
+            self.io.write(f"\nLUMEN > {comando}")
+            self.console.registrar_historial(comando)
             self.console.ejecutar_comando(comando)
 
-        except Exception as e:
-
-            self.io.error(str(e))
+        except Exception:
+            self.io.error(traceback.format_exc())
 
 
 if __name__ == "__main__":
