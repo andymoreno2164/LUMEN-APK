@@ -1,0 +1,126 @@
+"""
+============================================================
+💫 LUMEN TERMINAL
+TERMINAL VIEW
+Vista Principal de la Terminal
+Versión 1.0 Alpha
+============================================================
+"""
+from kivy.uix.boxlayout import BoxLayout
+from kivy.clock import Clock
+
+from .terminal_output import TerminalOutput
+from .terminal_input import TerminalInput
+from .terminal_header import TerminalHeader
+from .terminal_footer import TerminalFooter
+
+from ..managers.cursor import Cursor
+from ..render.monitor import MONITOR
+
+
+class TerminalView(BoxLayout):
+    """
+    Contenedor principal de LUMEN Terminal.
+    """
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+        self.orientation = "vertical"
+
+        # Componentes
+        self.header = TerminalHeader()
+        self.output = TerminalOutput()
+        self.input = TerminalInput()
+        self.footer = TerminalFooter()
+
+        # Cursor
+        self.cursor = Cursor()
+
+
+        # Construcción visual
+        self.add_widget(self.header)
+        self.add_widget(self.output)
+        self.add_widget(self.input)
+        self.add_widget(self.footer)
+        self.escribir(
+    "════════════════════════"
+)
+
+        self.escribir(
+    "💫 LUMEN OS"
+)
+
+        self.escribir(
+    "⚙ SYSTEM"
+)
+
+        self.escribir(
+    "Inicializando kernel..."
+)
+
+        self.escribir(
+    "✅ Kernel listo"
+)
+
+        self.escribir(
+    "🤖 LUMEN activa"
+)
+
+
+        # Eventos
+        self.input.bind(
+            on_text_validate=self.ejecutar_comando
+        )
+
+
+        MONITOR.actualizar(
+            "terminal_view",
+            "ACTIVA"
+        )
+
+
+        Clock.schedule_interval(
+            self.actualizar,
+            1 / 30
+        )
+
+
+    def escribir(self, texto):
+        """
+        Envía texto a la salida.
+        """
+
+        self.output.agregar_linea(
+            texto
+        )
+
+
+    def ejecutar_comando(self, instancia):
+        """
+        Procesa entrada del usuario.
+        """
+
+        comando = instancia.text.strip()
+
+        if comando:
+
+            self.escribir(
+                f"> {comando}"
+            )
+
+        instancia.text = ""
+
+
+    def actualizar(self, dt):
+        """
+        Actualización de interfaz.
+        """
+
+        # Actualiza estado del cursor
+        if self.cursor:
+
+            MONITOR.actualizar(
+                "cursor",
+                "ACTIVO"
+            )

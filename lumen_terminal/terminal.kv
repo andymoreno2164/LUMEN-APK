@@ -1,0 +1,131 @@
+#:kivy 2.3.0
+
+<TerminalView>:
+
+    orientation: "vertical"
+
+    spacing: 5
+    padding: 8
+
+
+    canvas.before:
+        Color:
+            rgba: 0.03, 0.03, 0.08, 1
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+
+    TerminalHeader:
+        id: header
+
+        size_hint_y: 0.08
+
+
+
+    BoxLayout:
+
+        orientation: "horizontal"
+
+        spacing: 5
+
+
+        TerminalOutput:
+
+            id: output
+
+            size_hint_x: 0.78
+
+
+
+        TerminalStatus:
+
+            id: status
+
+            size_hint_x: 0.22
+
+
+
+    TerminalInput:
+
+        id: input
+
+        size_hint_y: 0.08
+
+
+
+    TerminalFooter:
+
+        id: footer
+
+        size_hint_y: 0.06
+
+
+
+<TerminalHeader>:
+
+    canvas.before:
+
+        Color:
+            rgba: 0.05, 0.05, 0.15, 1
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+
+<TerminalOutput>:
+
+    canvas.before:
+
+        Color:
+            rgba: 0.01, 0.01, 0.03, 1
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+
+<TerminalInput>:
+
+    background_color:
+        0.02, 0.02, 0.06, 1
+
+    foreground_color:
+        1, 1, 1, 1
+
+    cursor_color:
+        0.2, 0.8, 1, 1
+
+    font_size:
+        18
+
+
+
+<TerminalFooter>:
+
+    canvas.before:
+
+        Color:
+            rgba: 0.05, 0.05, 0.15, 1
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+
+
+<TerminalStatus>:
+
+    canvas.before:
+
+        Color:
+            rgba: 0.04, 0.04, 0.10, 1
+
+        Rectangle:
+            pos: self.pos
+            size: self.size
