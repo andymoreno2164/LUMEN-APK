@@ -336,7 +336,7 @@ class ConsoleManager:
 
     def iniciar(self):
 
-        self.mostrar_bienvenida()
+        print(self.mostrar_bienvenida())
 
         self.ciclo_principal()
 
@@ -346,33 +346,35 @@ class ConsoleManager:
 
     def mostrar_bienvenida(self):
 
-        print("══════════════════════════════════════════════════════════════")
-        print("                      💫 LUMEN OS")
-        print("                   MASTER CONSOLE")
-        print("                    Versión 2.0 Alpha")
-        print("══════════════════════════════════════════════════════════════")
-        print()
-        print("Proyecto : LUMEN OS")
-        print("Estado   : Operativo")
-        print()
-        print("══════════════════════════════════════════════════════════════")
-        print("COMANDOS PRINCIPALES")
-        print("══════════════════════════════════════════════════════════════")
-        print()
-        print("ayuda")
-        print("listar")
-        print("abrir <nombre>")
-        print("manager <nombre>")
-        print("buscar <texto>")
-        print("estado")
-        print("progreso")
-        print("siguiente")
-        print("ruta")
-        print("historial")
-        print("limpiar")
-        print("salir")
-        print()
-        print("══════════════════════════════════════════════════════════════")
+        mensaje = """
+══════════════════════════════════════════════════════════════
+                      💫 LUMEN OS
+                   MASTER CONSOLE
+                    Versión 2.0 Alpha
+══════════════════════════════════════════════════════════════
+
+Proyecto : LUMEN OS
+Estado   : Operativo
+
+══════════════════════════════════════════════════════════════
+COMANDOS PRINCIPALES
+══════════════════════════════════════════════════════════════
+
+ayuda
+listar
+abrir <nombre>
+manager <nombre>
+buscar <texto>
+estado
+progreso
+siguiente
+ruta
+historial
+limpiar
+salir
+"""
+
+        return mensaje
 
     # =====================================
     # CICLO PRINCIPAL
@@ -399,11 +401,11 @@ class ConsoleManager:
 
         if comando.lower() == "salir":
 
-            self.salir()
+            self.activa = False
 
-            return
+            return "Cerrando LUMEN OS..."
 
-        self.parser.procesar(comando)
+        return self.parser.procesar(comando)
 
     # =====================================
     # SALIR

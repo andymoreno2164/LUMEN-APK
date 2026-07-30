@@ -8,15 +8,19 @@ Versión 2.1 Alpha
 """
 
 import importlib
+import io
+from contextlib import redirect_stdout
 
 from consolaprincipal.command_registry import (
     existe_comando,
     obtener_comando
 )
+
 print("=================================")
 print("COMMAND PARSER CARGADO")
 print(__file__)
 print("=================================")
+
 
 class CommandParser:
 
@@ -29,6 +33,7 @@ class CommandParser:
 
         self.console = console
 
+
     # =====================================
     # PROCESAR
     # =====================================
@@ -38,8 +43,7 @@ class CommandParser:
         texto = texto.strip()
 
         if not texto:
-
-            return
+            return ""
 
         partes = texto.split()
 
@@ -47,19 +51,31 @@ class CommandParser:
 
         argumentos = partes[1:]
 
+
         if not existe_comando(nombre):
 
-            print()
-            print("Comando no reconocido.")
-            print("Escriba 'ayuda' para ver los comandos.")
-            return
+            return (
+                "Comando no reconocido.\n"
+                "Escriba 'ayuda' para ver los comandos."
+            )
+
 
         informacion = obtener_comando(nombre)
 
-        self.ejecutar(
-            informacion,
-            argumentos
-        )
+
+        salida = io.StringIO()
+
+        with redirect_stdout(salida):
+
+            self.ejecutar(
+                informacion,
+                argumentos
+            )
+
+
+        return salida.getvalue()
+
+
 
     # =====================================
     # EJECUTAR COMANDO
@@ -81,12 +97,16 @@ class CommandParser:
             clase_nombre = informacion["clase"]
             metodo_nombre = informacion["metodo"]
 
+
             # ----------------------------
             # Importar módulo
             # ----------------------------
+
             modulo = importlib.import_module(
                 f"consolaprincipal.{modulo_nombre}"
-) 
+            )
+
+
             # ----------------------------
             # Obtener clase
             # ----------------------------
@@ -96,11 +116,13 @@ class CommandParser:
                 clase_nombre
             )
 
+
             # ----------------------------
             # Crear instancia
             # ----------------------------
 
             objeto = clase(self.console)
+
 
             # ----------------------------
             # Obtener método
@@ -111,11 +133,13 @@ class CommandParser:
                 metodo_nombre
             )
 
+
             # ----------------------------
             # Ejecutar
             # ----------------------------
 
             metodo(argumentos)
+
 
         except Exception as error:
 
@@ -126,6 +150,7 @@ class CommandParser:
             print("=" * 60)
             print(error)
             print()
+
 
 
 # =====================================

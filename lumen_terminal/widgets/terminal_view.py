@@ -6,6 +6,7 @@ Vista Principal de la Terminal
 Versión 1.0 Alpha
 ============================================================
 """
+
 from kivy.uix.boxlayout import BoxLayout
 from kivy.clock import Clock
 
@@ -16,9 +17,11 @@ from .terminal_footer import TerminalFooter
 
 from ..managers.cursor import Cursor
 from ..render.monitor import MONITOR
+
 from lumen_terminal.managers.output_manager import OutputManager
 from lumen_io.output_redirect import OutputRedirect
 from consolaprincipal.console_manager import ConsoleManager
+
 
 class TerminalView(BoxLayout):
     """
@@ -38,6 +41,7 @@ class TerminalView(BoxLayout):
 
         # Cursor
         self.cursor = Cursor()
+
         # Administrador de salida
         self.output_manager = OutputManager()
         self.output_manager.conectar(self.output)
@@ -54,7 +58,12 @@ class TerminalView(BoxLayout):
         self.add_widget(self.output)
         self.add_widget(self.input)
         self.add_widget(self.footer)
-        self.console.mostrar_bienvenida()
+
+        # Mostrar bienvenida
+        bienvenida = self.console.mostrar_bienvenida()
+
+        if bienvenida:
+            self.escribir(bienvenida)
 
 
         # Eventos
@@ -98,6 +107,17 @@ class TerminalView(BoxLayout):
                 f"> {comando}"
             )
 
+            self.console.registrar_historial(
+                comando
+            )
+
+            resultado = self.console.ejecutar_comando(
+                comando
+            )
+
+            if resultado:
+                self.escribir(resultado)
+
         instancia.text = ""
 
 
@@ -106,7 +126,6 @@ class TerminalView(BoxLayout):
         Actualización de interfaz.
         """
 
-        # Actualiza estado del cursor
         if self.cursor:
 
             MONITOR.actualizar(
