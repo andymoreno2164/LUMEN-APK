@@ -33,6 +33,15 @@ class OutputManager:
     def conectar(self, widget):
 
         self.widget = widget
+    # =====================================
+    # WRITE (COMPATIBILIDAD CON print)
+    # =====================================
+
+    def write(self, texto):
+
+        if self.widget:
+
+            self.widget.agregar_linea(texto)
 
     # =====================================
     # ESCRIBIR
@@ -57,15 +66,11 @@ class OutputManager:
             return render
 
         # Mostrar
-        self.widget.text += render.texto + "\n"
+        self.widget.agregar_linea(render.texto)
 
         # Scroll automático
-        if render.scroll:
 
-            self.widget.cursor = (
-                len(self.widget.text),
-                0
-            )
+            
 
         return render
 
@@ -77,7 +82,7 @@ class OutputManager:
 
         if self.widget:
 
-            self.widget.text = ""
+            self.widget.limpiar()
 
     # =====================================
     # CABECERA
@@ -87,9 +92,9 @@ class OutputManager:
 
         if self.widget:
 
-            self.widget.text += (
-                self.renderer.header() + "\n\n"
-            )
+            self.widget.agregar_linea(
+                self.renderer.header()
+)
 
     # =====================================
     # CAMBIAR MODO

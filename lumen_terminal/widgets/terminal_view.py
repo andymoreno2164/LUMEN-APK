@@ -16,7 +16,9 @@ from .terminal_footer import TerminalFooter
 
 from ..managers.cursor import Cursor
 from ..render.monitor import MONITOR
-
+from lumen_terminal.managers.output_manager import OutputManager
+from lumen_io.output_redirect import OutputRedirect
+from consolaprincipal.console_manager import ConsoleManager
 
 class TerminalView(BoxLayout):
     """
@@ -36,36 +38,23 @@ class TerminalView(BoxLayout):
 
         # Cursor
         self.cursor = Cursor()
+        # Administrador de salida
+        self.output_manager = OutputManager()
+        self.output_manager.conectar(self.output)
 
+        # Redirigir print()
+        self.redirect = OutputRedirect(self.output_manager)
+        self.redirect.activar()
+
+        # Consola principal
+        self.console = ConsoleManager()
 
         # Construcción visual
         self.add_widget(self.header)
         self.add_widget(self.output)
         self.add_widget(self.input)
         self.add_widget(self.footer)
-        self.escribir(
-    "════════════════════════"
-)
-
-        self.escribir(
-    "💫 LUMEN OS"
-)
-
-        self.escribir(
-    "⚙ SYSTEM"
-)
-
-        self.escribir(
-    "Inicializando kernel..."
-)
-
-        self.escribir(
-    "✅ Kernel listo"
-)
-
-        self.escribir(
-    "🤖 LUMEN activa"
-)
+        self.console.mostrar_bienvenida()
 
 
         # Eventos
