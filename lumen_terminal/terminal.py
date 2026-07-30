@@ -7,15 +7,15 @@ Versión 1.1 Alpha
 ============================================================
 """
 
-from ..managers.mode_manager import ModeManager
-from ..managers.output_manager import OutputManager
-from ..managers.input_manager import InputManager
-from ..managers.history import HistoryManager
-from ..managers.cursor import LumenCursor
+from .managers.mode_manager import ModeManager
+from .managers.output_manager import OutputManager
+from .managers.input_manager import InputManager
+from .managers.history import HistoryManager
+from .managers.cursor import LumenCursor
 
-from ..render.renderer import Renderer
-from ..render.monitor import MONITOR
-from ..render.debug import DEBUG
+from .render.renderer import Renderer
+from .render.monitor import MONITOR
+from .render.debug import DEBUG
 
 
 class LumenTerminal:

@@ -7,8 +7,8 @@ Versión 2.0 Alpha
 ============================================================
 """
 
-from .terminal_event import TerminalEvent
-from .render_object import RenderObject
+from ..terminal_event import TerminalEvent
+from ..render_object import RenderObject
 
 
 class Renderer:
