@@ -7,9 +7,9 @@ Versión 2.0 Alpha
 ============================================================
 """
 
-from .terminal_event import TerminalEvent
-from .renderer import Renderer
-from .terminal_logger import TerminalLogger
+from ..terminal_event import TerminalEvent
+from ..render.renderer import Renderer
+from ..terminal_logger import TerminalLogger
 
 
 class OutputManager:
